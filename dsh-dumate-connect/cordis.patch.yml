@@ -1,0 +1,5 @@
+# Register the DuMate provider without changing the profile's default model.
+# The plugin reuses the DuMate desktop client's sign-in; no separate login.
+- insert:
+    - id: llm-dumate
+      name: dsh-dumate-connect
