@@ -1,0 +1,10 @@
+# DuMate 桥接专用的 Codex 配置（通过 CODEX_HOME 指向本目录，不改动你的主配置）
+model_provider = "dumate"
+model = "glm-54"
+disable_response_storage = true
+
+[model_providers.dumate]
+name = "DuMate"
+base_url = "http://127.0.0.1:8787/v1"
+wire_api = "chat"
+requires_openai_auth = true
