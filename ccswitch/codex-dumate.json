@@ -1,0 +1,4 @@
+{
+  "auth": { "OPENAI_API_KEY": "dumate-local-key" },
+  "config": "model_provider = \"dumate\"\nmodel = \"glm-54\"\ndisable_response_storage = true\n\n[model_providers.dumate]\nname = \"DuMate\"\nbase_url = \"http://127.0.0.1:8787/v1\"\nwire_api = \"chat\"\nrequires_openai_auth = true\n"
+}
