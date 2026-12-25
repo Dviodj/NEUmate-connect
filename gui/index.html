@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DuMate Connect</title>
+<style>
+:root{color-scheme:dark;--bg:#0f1115;--card:#171a21;--line:#262b36;--fg:#e6e8ee;--dim:#9aa3b2;--ok:#3fb950;--bad:#f85149;--acc:#4c8dff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.6 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:15px;margin:0 0 12px;color:var(--dim);font-weight:600}
+.sub{color:var(--dim);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.kv{background:#12151b;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.kv .k{color:var(--dim);font-size:12px}
+.kv .v{font-family:ui-monospace,Consolas,monospace;font-size:13px;word-break:break-all;margin-top:2px}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 10px;font-size:12px;border:1px solid var(--line)}
+.badge.ok{color:var(--ok);border-color:#1f5f2e}.badge.bad{color:var(--bad);border-color:#6d2320}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+button{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:7px 14px;font-size:13px;cursor:pointer}
+button.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+button:disabled{opacity:.5;cursor:not-allowed}
+select{background:#12151b;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:600}
+.mono{font-family:ui-monospace,Consolas,monospace}
+pre{background:#12151b;border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;font-size:12px;margin:8px 0}
+.host{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.host:last-child{border-bottom:0}
+.host .t{font-weight:600}.host .d{color:var(--dim);font-size:12px}
+.log{white-space:pre-wrap;color:var(--dim);font-size:12px;margin-top:10px}
+.tabs{display:flex;gap:6px;margin-bottom:8px}
+.tabs button{background:transparent;border:1px solid var(--line);color:var(--dim)}
+.tabs button.on{color:var(--fg);border-color:var(--acc)}
+</style>
+</head>
+<body>
+<main>
+<h1>DuMate Connect</h1>
+<p class="sub">把本机已登录的 DuMate 客户端额度，变成其他软件可直接调用的 OpenAI 兼容接口。</p>
+<div class="card"><h2>状态</h2>
+<div class="row"><span id="dumateBadge" class="badge"><span class="dot"></span><span id="dumateText">检测中…</span></span><button class="ghost" id="refresh">刷新</button></div>
+<div class="grid" id="statusGrid"></div></div>
+<div class="card"><h2>接入配置</h2>
+<div class="row"><label>模型 <select id="modelSel"></select></label>
+<button class="ghost" data-copy="baseUrl">复制 Base URL</button><button class="ghost" data-copy="apiKey">复制 API Key</button><button class="ghost" data-copy="model">复制模型 ID</button></div>
+<div class="tabs" id="snippetTabs"></div><pre id="snippet"></pre></div>
+<div class="card"><h2>一键安装</h2><div id="hosts"></div><div class="log" id="log"></div></div>
+<div class="card"><h2>模型 <span id="modelCount" style="color:var(--dim)"></span></h2>
+<table><thead><tr><th>模型 ID</th><th>名称</th><th>上下文</th><th>最大输出</th><th>图片</th></tr></thead><tbody id="models"></tbody></table></div>
+</main>
+<script src="/gui.js"></script>
+</body>
+</html>
